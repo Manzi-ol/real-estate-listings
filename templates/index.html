@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Listings | Hearthstone Homes{% endblock %}
+{% block content %}
+<h1>Property listings</h1>
+<p class="muted">{{ properties|length }} home(s) match your search.</p>
+<form class="card" method="get" action="/">
+  <div class="row">
+    <div><label>Keyword</label><input name="q" value="{{ filters.get('q','') }}" placeholder="park, garden, lake"></div>
+    <div><label>Location</label>
+      <select name="location"><option value="">Anywhere</option>
+      {% for loc in locations %}<option {% if filters.get('location') == loc %}selected{% endif %}>{{ loc }}</option>{% endfor %}
+      </select></div>
+    <div><label>Type</label>
+      <select name="property_type"><option value="">Any type</option>
+      {% for t in types %}<option {% if filters.get('property_type') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select></div>
+  </div>
+  <div class="row">
+    <div><label>Min price</label><input name="min_price" type="number" min="0" value="{{ filters.get('min_price','') }}"></div>
+    <div><label>Max price</label><input name="max_price" type="number" min="0" value="{{ filters.get('max_price','') }}"></div>
+    <div><label>Min bedrooms</label>
+      <select name="bedrooms"><option value="">Any</option>
+      {% for n in [1,2,3,4] %}<option value="{{ n }}" {% if filters.get('bedrooms') == n|string %}selected{% endif %}>{{ n }}+</option>{% endfor %}
+      </select></div>
+    <div style="flex:0"><label>&nbsp;</label><button>Filter</button></div>
+  </div>
+</form>
+<div class="grid">
+{% for p in properties %}
+  <a class="card listing" href="/property/{{ p.id }}">
+    <div class="photo">{{ p.property_type }}</div>
+    <strong>{{ p.title }}</strong>
+    <p class="price">${{ "{:,}".format(p.price) }}</p>
+    <p class="muted">{{ p.bedrooms }} bed - {{ p.bathrooms }} bath - {{ p.location }}</p>
+  </a>
+{% else %}
+  <p class="muted">No listings match. <a href="/">Clear filters</a>.</p>
+{% endfor %}
+</div>
+{% endblock %}

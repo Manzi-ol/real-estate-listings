@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} | Hearthstone Homes{% endblock %}
+{% block content %}
+<p class="muted">{{ p.property_type }} in {{ p.location }}</p>
+<h1>{{ p.title }}</h1>
+<p class="price">${{ "{:,}".format(p.price) }}</p>
+<div class="card">
+  <p>{{ p.description }}</p>
+  <p class="muted">{{ p.bedrooms }} bedroom(s) - {{ p.bathrooms }} bathroom(s)</p>
+  <p><a class="btn ghost" href="/listings/{{ p.id }}/edit">Edit listing</a></p>
+  <form method="post" action="/listings/{{ p.id }}/delete" onsubmit="return confirm('Delete this listing?')">
+    <button class="ghost">Delete listing</button>
+  </form>
+</div>
+<h2>Ask about this home</h2>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form class="card" method="post" action="/property/{{ p.id }}/inquire">
+  <div class="row">
+    <div><label>Name</label><input name="name" value="{{ form.get('name','') }}" required></div>
+    <div><label>Email</label><input name="email" type="email" value="{{ form.get('email','') }}" required></div>
+  </div>
+  <label>Message</label>
+  <textarea name="message" rows="4" required>{{ form.get('message','') }}</textarea>
+  <p><button>Send inquiry</button></p>
+</form>
+<p><a href="/">All listings</a></p>
+{% endblock %}

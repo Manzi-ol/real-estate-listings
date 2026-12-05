@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Hearthstone Homes{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <b>Hearthstone Homes</b>
+  <nav><a href="/">Listings</a><a href="/listings/new">New listing</a><a href="/inquiries">Inquiries</a></nav>
+</header>
+<main>
+{% with msgs = get_flashed_messages() %}
+{% if msgs %}<div class="card notice">{{ msgs|join(' ') }}</div>{% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer>Project #73 - Manzi's 100 Projects Roadmap</footer>
+</body>
+</html>

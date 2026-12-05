@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if p %}Edit listing{% else %}New listing{% endif %} | Hearthstone Homes{% endblock %}
+{% block content %}
+<h1>{% if p %}Edit listing{% else %}Publish a listing{% endif %}</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form class="card" method="post">
+  <label>Title</label>
+  <input name="title" value="{{ form.get('title','') }}" required maxlength="120">
+  <label>Description</label>
+  <textarea name="description" rows="3">{{ form.get('description','') }}</textarea>
+  <div class="row">
+    <div><label>Price</label><input name="price" type="number" min="1" value="{{ form.get('price','') }}" required></div>
+    <div><label>Bedrooms</label><input name="bedrooms" type="number" min="0" value="{{ form.get('bedrooms','') }}" required></div>
+    <div><label>Bathrooms</label><input name="bathrooms" type="number" min="1" value="{{ form.get('bathrooms','') }}" required></div>
+  </div>
+  <div class="row">
+    <div><label>Location</label><input name="location" value="{{ form.get('location','') }}" required></div>
+    <div><label>Type</label>
+      <select name="property_type">
+      {% for t in types %}<option {% if form.get('property_type') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select></div>
+  </div>
+  <p><button>{% if p %}Save changes{% else %}Publish{% endif %}</button> <a href="/">Cancel</a></p>
+</form>
+{% endblock %}
